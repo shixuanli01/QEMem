@@ -1,0 +1,21 @@
+# Postgres + Qdrant for memory construction (tools/build_memory.py).
+# QEMem itself only reads Postgres (or the exported JSON store).
+#   docker compose up -d
+name: memory_pipeline
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: nemori, POSTGRES_PASSWORD: nemori, POSTGRES_DB: nemori}
+    command: ["postgres", "-c", "max_connections=500"]
+    ports: ["127.0.0.1:15432:5432"]
+    volumes:
+      - memory_pipeline_pg:/var/lib/postgresql/data
+      - ./docker/init-extensions.sql:/docker-entrypoint-initdb.d/init-extensions.sql
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    ports: ["127.0.0.1:16333:6333"]
+    volumes:
+      - memory_pipeline_qdrant:/qdrant/storage
+volumes:
+  memory_pipeline_pg:
+  memory_pipeline_qdrant:

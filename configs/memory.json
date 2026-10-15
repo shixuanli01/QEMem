@@ -1,0 +1,14 @@
+{
+  "embedding_model": "Qwen/Qwen3-Embedding-4B",
+  "agent_id": "locomo",
+  "qdrant_collection_prefix": "nemori",
+  "llm_max_concurrent": 16,
+  "buffer_size_min": 1,
+  "buffer_size_max": 20,
+  "episode_min_messages": 1,
+  "episode_max_messages": 20,
+  "enable_semantic_memory": true,
+  "enable_prediction_correction": true,
+  "search_top_k_episodes": 10,
+  "search_top_k_semantic": 20
+}

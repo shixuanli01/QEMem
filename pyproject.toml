@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qemem"
+version = "2.3.0"
+description = "QEMem: query-specific, source-grounded evidence construction for long-term conversational memory"
+readme = "README.md"
+requires-python = ">=3.11"
+# Exact versions used in the paper are pinned in requirements.txt.
+dependencies = [
+    # QEMem (query time) and evaluation
+    "numpy",
+    "httpx",
+    "rank-bm25",
+    "tqdm",
+    "asyncpg",
+    "nltk",
+    # NEMORI memory construction
+    "openai>=1.0",
+    "tiktoken",
+    "pydantic>=2",
+    "python-dotenv",
+    "pillow",
+    "qdrant-client",
+]
+
+[project.optional-dependencies]
+embed = ["torch", "sentence-transformers", "transformers", "fastapi", "uvicorn"]
+
+[tool.setuptools.packages.find]
+include = ["memory_pipeline", "memory_pipeline.*", "nemori", "nemori.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["nemori", "tools/build_memory.py"]   # third-party code, kept as upstream
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I"]
+ignore = ["E501"]

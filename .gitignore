@@ -1,0 +1,40 @@
+# macOS metadata
+.DS_Store
+# runtime outputs
+cache/
+outputs/
+logs/
+/results/
+/dataset/
+/datasets/
+/data/
+/db/
+/models/
+/checkpoints/
+*.json
+!configs/*.json
+*.jsonl
+*.log
+*.npy
+*.npz
+*.pt
+*.pth
+*.safetensors
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/

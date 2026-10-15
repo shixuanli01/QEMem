@@ -1,0 +1,22 @@
+# Exact versions used for the paper. `pip install -r requirements.txt && pip install -e . --no-deps`
+# QEMem (query time)
+numpy==2.4.6
+httpx==0.28.1
+rank-bm25==0.2.2
+tqdm==4.70.1
+asyncpg==0.32.0          # postgres store backend, memory construction, tools/export_store.py
+# memory construction (nemori/, tools/build_memory.py)
+openai==2.54.0
+tiktoken==0.14.0
+pydantic==2.14.0
+python-dotenv==1.2.4
+pillow==12.3.0
+qdrant-client==1.19.1
+# evaluation (memory_pipeline/evaluate.py)
+nltk==3.10.3
+# embedding server (tools/embed_server.py, needs a GPU)
+torch==2.14.1
+sentence-transformers==6.1.0
+transformers==5.19.0
+fastapi==0.143.0
+uvicorn==0.54.0
